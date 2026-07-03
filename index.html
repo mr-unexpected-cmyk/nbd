@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A special birthday celebration for my dearest sister on her 25th birthday" />
+  <title>Happy 25th Birthday, Sis! 🎂✨</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-hearts">
+        <span>💖</span><span>🌸</span><span>✨</span>
+      </div>
+      <h2 class="loader-text">Something special is loading...</h2>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PARTICLE CANVAS ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌸 Today is Your Day 🌸</div>
+      <h1 class="hero-title">
+        <span class="title-line-1">Happy</span>
+        <span class="title-number">25<sup>th</sup></span>
+        <span class="title-line-2">Birthday</span>
+      </h1>
+      <p class="hero-subtitle">To my most wonderful sister in the entire universe 💕</p>
+      <div class="hero-name">
+        <span class="sister-label">To my sister,</span>
+        <span class="sister-name" id="typed-name"></span>
+      </div>
+      <button class="hero-cta" id="startJourney" onclick="scrollToSection('cake-section')">
+        <span>Begin the Celebration</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </button>
+    </div>
+    <div class="hero-floating-elements">
+      <div class="float-el el-1">🌸</div>
+      <div class="float-el el-2">💫</div>
+      <div class="float-el el-3">🌺</div>
+      <div class="float-el el-4">✨</div>
+      <div class="float-el el-5">💖</div>
+      <div class="float-el el-6">🦋</div>
+      <div class="float-el el-7">🌸</div>
+      <div class="float-el el-8">⭐</div>
+    </div>
+  </section>
+
+  <!-- ===== CAKE SECTION ===== -->
+  <section id="cake-section" class="cake-section">
+    <div class="section-header">
+      <p class="section-tag">Make a Wish ✨</p>
+      <h2 class="section-title">Blow Out the Candles</h2>
+      <p class="section-desc">Close your eyes, make a wish, and let the magic happen</p>
+    </div>
+
+    <div class="cake-wrapper">
+      <div class="cake-scene" id="cakeScene">
+
+        <!-- Smoke particles (visible when blown) -->
+        <div class="smoke-container" id="smokeContainer">
+          <div class="smoke s1"></div>
+          <div class="smoke s2"></div>
+          <div class="smoke s3"></div>
+          <div class="smoke s4"></div>
+          <div class="smoke s5"></div>
+        </div>
+
+        <!-- 25 badge floating above -->
+        <div class="cake-badge-float">25</div>
+
+        <!-- Candles -->
+        <div class="candles-row">
+          <div class="candle" data-index="0">
+            <div class="candle-flame-wrap">
+              <div class="candle-flame">
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+            <div class="candle-body pink-candle">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+          <div class="candle" data-index="1">
+            <div class="candle-flame-wrap">
+              <div class="candle-flame">
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+            <div class="candle-body purple-candle">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+          <div class="candle" data-index="2">
+            <div class="candle-flame-wrap">
+              <div class="candle-flame">
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+            <div class="candle-body gold-candle">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+          <div class="candle" data-index="3">
+            <div class="candle-flame-wrap">
+              <div class="candle-flame">
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+            <div class="candle-body pink-candle">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+          <div class="candle" data-index="4">
+            <div class="candle-flame-wrap">
+              <div class="candle-flame">
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+            <div class="candle-body purple-candle">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Cake Image -->
+        <div class="cake-img-wrap">
+          <img src="cake.png" alt="Beautiful 25th Birthday Cake" class="cake-img" />
+          <div class="cake-glow"></div>
+        </div>
+
+        <!-- Plate -->
+        <div class="cake-plate"></div>
+      </div>
+
+      <!-- Blow interaction -->
+      <div class="blow-instruction" id="blowInstruction">
+        <div class="blow-icon">💨</div>
+        <p>Click the cake to blow out the candles!</p>
+      </div>
+
+      <!-- Wish message (hidden until blown) -->
+      <div class="wish-revealed" id="wishRevealed" style="display:none;">
+        <div class="wish-icon">🌟</div>
+        <h3>Your wish has been sent to the universe!</h3>
+        <p>May all your dreams come true this year 🌙✨</p>
+      </div>
+    </div>
+
+    <!-- Birthday Song Player -->
+    <div class="music-player">
+      <div class="player-info">
+        <span class="player-icon">🎵</span>
+        <div>
+          <p class="player-title">Birthday Vibes</p>
+          <p class="player-subtitle">Play some music for the celebration</p>
+        </div>
+      </div>
+      <button class="play-btn" id="playMusicBtn" onclick="toggleMusic()">
+        <span id="playIcon">▶ Play Music</span>
+      </button>
+      <audio id="bg-audio" src="music.mp3" loop></audio>
+    </div>
+  </section>
+
+  <!-- ===== MESSAGE SECTION ===== -->
+  <section id="message-section" class="message-section">
+    <div class="message-bg-deco">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+    </div>
+
+    <div class="section-header">
+      <p class="section-tag">From the Heart 💌</p>
+      <h2 class="section-title">Words for You</h2>
+    </div>
+
+    <div class="message-cards-wrap">
+
+      <!-- Main letter card -->
+      <div class="letter-card" id="letterCard">
+        <div class="letter-header">
+          <span class="letter-flower">🌸</span>
+          <h3>My Dearest Sister,</h3>
+          <span class="letter-flower">🌸</span>
+        </div>
+        <div class="letter-body" id="letterBody">
+          <p class="letter-para" style="--delay:0s">
+            Looking back, you have literally been there since day one. From the moment I was born up until this exact
+            day, you’ve stood by my side through every single twist and turn. Whenever things got tough or uncertain, I
+            never had to face it alone because I had you. Your constant support and encouragement have been my biggest
+            safety net, and I honestly don't know where I'd be without your guidance.
+          </p>
+          <p class="letter-para" style="--delay:0.3s">
+            You are the absolute heart and soul of our family—the one who brings the ultimate happiness to our home just
+            by being you. More than just my elder sister, you’ve grown to become my absolute best friend and the one
+            person in this entire world I trust implicitly.
+          </p>
+          <p class="letter-para" style="--delay:0.6s">
+            Turning 25 is a massive milestone, and seeing the incredible, strong woman you’ve become fills me with so
+            much pride. Thank you for always believing in me, lifting me up, and being my constant rock. I love you more
+            than words can say. Cheers to 25 and to the amazing year ahead! 💖✨
+          </p>
+          <!-- <p class="letter-para" style="--delay:0.9s">
+            May this 25th year bring you everything your heart desires — the adventures you've been dreaming of, the
+            love you deserve, the success you've worked so hard for, and moments of pure, simple joy that take your
+            breath away. 🦋
+          </p>
+          <p class="letter-para" style="--delay:1.2s">
+            You are my hero, my best friend, and my forever favorite person. Happy Birthday, beautiful. Here's to 25 and
+            to every magnificent year that follows. 🥂
+          </p> -->
+        </div>
+        <div class="letter-footer">
+          <span class="letter-sign">With all my love,</span>
+          <span class="letter-from">Your Brother Pratham💕</span>
+        </div>
+      </div>
+
+      <!-- Quick wish cards -->
+      <div class="wish-cards-grid">
+        <div class="wish-card" style="--card-color: #ff6b9d;">
+          <div class="wish-card-icon">🌺</div>
+          <h4>May You Always</h4>
+          <p>Find joy in the little things that make life magical and beautiful</p>
+        </div>
+        <div class="wish-card" style="--card-color: #c77dff;">
+          <div class="wish-card-icon">💫</div>
+          <h4>May You Always</h4>
+          <p>Have the courage to chase every dream that lives in your heart</p>
+        </div>
+        <div class="wish-card" style="--card-color: #f9a825;">
+          <div class="wish-card-icon">✨</div>
+          <h4>May You Always</h4>
+          <p>Be surrounded by love, laughter, and people who truly value you</p>
+        </div>
+        <div class="wish-card" style="--card-color: #4ecdc4;">
+          <div class="wish-card-icon">🦋</div>
+          <h4>May You Always</h4>
+          <p>Remember how truly extraordinary and one-of-a-kind you are</p>
+        </div>
+        <div class="wish-card" style="--card-color: #ff8fab;">
+          <div class="wish-card-icon">🌙</div>
+          <h4>May You Always</h4>
+          <p>Shine as brightly as the stars on the darkest of nights</p>
+        </div>
+        <div class="wish-card" style="--card-color: #a8dadc;">
+          <div class="wish-card-icon">🌸</div>
+          <h4>May You Always</h4>
+          <p>Bloom endlessly into the incredible woman you're becoming</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMORIES SECTION ===== -->
+  <section id="memories-section" class="memories-section">
+    <div class="section-header">
+      <p class="section-tag"> Story 📸</p>
+      <h2 class="section-title"> Precious Memories</h2>
+      <p class="section-desc">Every moment with you is a treasure I keep close to my heart</p>
+    </div>
+
+    <div class="memories-timeline">
+
+      <div class="memory-card left" data-aos="fade-right">
+        <div class="memory-polaroid">
+          <div class="memory-img-wrap">
+            <img src="2002_n.jpeg" alt="Memory 1" class="memory-img" />
+            <div class="memory-overlay">
+              <span>📸 Add your photo here</span>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2001</span>
+            <p>The one year after you came into our lives — the most precious gift 💝</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card right" data-aos="fade-left">
+        <div class="memory-polaroid">
+          <div class="memory-img-wrap">
+            <img src="2005_n.jpeg" alt="Memory 2" class="memory-img" />
+            <div class="memory-overlay">
+              <span>📸 Add your photo here</span>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2005</span>
+            <p>Growing up with cuteness and endless love ❤️✨</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card left" data-aos="fade-right">
+        <div class="memory-polaroid">
+          <div class="memory-img-wrap">
+            <img src="2018_n.jpeg" alt="Memory 3" class="memory-img" />
+            <div class="memory-overlay">
+              <span>📸 Add your photo here</span>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2018</span>
+            <p>Became a strong and confident girl with studies and adventures 🌸</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card right" data-aos="fade-left">
+        <div class="memory-polaroid">
+          <div class="memory-img-wrap">
+            <img src="2020_n.jpeg" alt="Memory 4" class="memory-img" />
+            <div class="memory-overlay">
+              <span>📸 Add your photo here</span>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2020</span>
+            <p>Even the tough days were better because remembering the old memories are real beauty 💕</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card left" data-aos="fade-right">
+        <div class="memory-polaroid">
+          <div class="memory-img-wrap">
+            <img src="2024_n.jpeg" alt="Memory 5" class="memory-img" />
+            <div class="memory-overlay">
+              <span>📸 Add your photo here</span>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2024</span>
+            <p>Living your bollywood moment 🦋</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card right" data-aos="fade-left">
+        <div class="memory-polaroid special-memory">
+          <div class="memory-img-wrap">
+            <div class="memory-img-wrap">
+              <img src="2026_n.jpeg" alt="Memory 5" class="memory-img" />
+              <div class="memory-overlay">
+                <span>📸 Add your photo here</span>
+              </div>
+            </div>
+          </div>
+          <div class="memory-caption">
+            <span class="memory-year">2026</span>
+            <p>Living the most memorable moment of your life till now of brother's engagement 🥂</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats / Fun Facts -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" data-target="25">0</div>
+        <div class="stat-label">Years of Amazingness</div>
+        <div class="stat-icon">🎂</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="9125">0</div>
+        <div class="stat-label">Days of Making Us Smile</div>
+        <div class="stat-icon">😊</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="1000">0</div>
+        <div class="stat-label">Memories We Cherish</div>
+        <div class="stat-icon">📸</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number infinity">∞</div>
+        <div class="stat-label">Amount of Love for You</div>
+        <div class="stat-icon">💖</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL SECTION ===== -->
+  <section id="final-section" class="final-section">
+    <div class="final-content">
+      <div class="final-sparkles">
+        <span>✨</span><span>🌸</span><span>💫</span><span>🌺</span><span>⭐</span>
+      </div>
+      <div class="final-badge">🎂 Forever 25 🎂</div>
+      <h2 class="final-title">Here's to YOU, Sis!</h2>
+      <p class="final-quote">
+        "A sister is both your mirror and your opposite. She is your greatest cheerleader and your most honest critic.
+        She is your forever best friend."
+      </p>
+      <div class="final-divider">
+        <span></span><span>💕</span><span></span>
+      </div>
+      <p class="final-message">
+        May your 25th year be filled with all the magic, love, and joy you bring to everyone around you. You deserve the
+        absolute world, and I hope this year gives it to you. 🌍✨
+      </p>
+      <button class="celebrate-btn" onclick="bigCelebration()">
+        🎉 Let's Celebrate! 🎉
+      </button>
+      <div class="final-flowers">
+        <span>🌸</span><span>🌺</span><span>🌸</span><span>🌷</span><span>🌸</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Made with 💖 especially for the most wonderful sister in the world</p>
+    <p class="footer-year">Happy 25th Birthday · 2026</p>
+  </footer>
+
+  <!-- Audio (optional: add music.mp3 to the folder) -->
+  <audio id="bg-audio" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
